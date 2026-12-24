@@ -1,0 +1,23 @@
+Flask==3.1.3
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.52
+Werkzeug==3.1.8
+itsdangerous==2.2.0
+reportlab==5.1.0
+pillow==12.2.0
+python-docx==1.2.0
+numpy==2.4.2
+scikit-learn==1.9.0
+scipy==1.18.1
+waitress==3.0.2
+# Optional production PostgreSQL + pgvector drivers:
+# psycopg2-binary>=2.9.9
+# pgvector>=0.3.2
+# Optional real OCR & LLM integrations:
+# torch>=2.5.0
+# transformers>=4.46.0
+# opencv-python-headless>=4.10.0
+# sentence-transformers>=3.3.0
+# pypdf>=5.0.0
+# openai>=1.55.0
+# python-dotenv>=1.0.1

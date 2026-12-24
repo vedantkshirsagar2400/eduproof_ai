@@ -1,0 +1,2 @@
+Capstone Design Document: GeoMesh Ledger — Maya Lin
+Our gateway nodes are implemented as stateful session routers that pin client writes to regional leaders to maintain strict consistency during normal operation. Latency benchmarks observed 18ms p95 local reads with quorum writes at 64ms. Conflict resolution leverages vector clocks when links recover from simulated partitions.

@@ -1,0 +1,2 @@
+Lab 2: Fault Injection & Quorum Benchmarks — Liam Connor
+We injected 200ms packet delay across three replicas to measure partition behavior under eventual consistency vs synchronous quorum replication. Observed throughput dropped 31% under quorum writes while idempotent retry headers prevented duplicate queue commits. Stateless worker restarts recovered cleanly in under 2.4 seconds.

@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #101A24;
+  --color-navy-deep: #0B1219;
+  --color-navy-soft: #162330;
+  --color-green-mid: #173C35;
+  --color-green-light: #1F4E45;
+  --color-ivory: #F5F2E9;
+  --color-ivory-dark: #EAE4D5;
+  --color-sage: #A9BDAA;
+  --color-gold: #D8B36A;
+  --color-gold-soft: #E5C88B;
+  --color-blue-soft: #8EB8D8;
+  --color-charcoal: #252D32;
+  --color-charcoal-light: #313B42;
+
+  /* Typography Families — Plus Jakarta Sans (Headings) + Inter (UI/Body) */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  /* Route UI data/label classes cleanly to Inter with tabular numerals */
+  --font-mono: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  /* Reusable Font Family Tokens */
+  --ep-font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --ep-font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Reusable Responsive Font Size Tokens */
+  --ep-text-hero: clamp(2.5rem, 4.4vw, 3.875rem);      /* 40px -> 62px (56–64px desktop) */
+  --ep-text-section: clamp(1.75rem, 2.8vw, 2.375rem);  /* 28px -> 38px (32–40px desktop) */
+  --ep-text-card: clamp(1.125rem, 1.45vw, 1.375rem);   /* 18px -> 22px (20–24px desktop) */
+  --ep-text-body: clamp(0.9375rem, 1vw, 1rem);         /* 15–16px */
+  --ep-text-nav: 0.90625rem;                           /* 14.5px (14–15px) */
+  --ep-text-button: 0.9375rem;                         /* 15px (14–16px) */
+  --ep-text-label: 0.78125rem;                         /* 12.5px (12–13px) */
+
+  /* Reusable Font Weight Tokens */
+  --ep-weight-regular: 400;
+  --ep-weight-medium: 500;
+  --ep-weight-semibold: 600;
+  --ep-weight-bold: 700;
+  --ep-weight-extrabold: 800;
+
+  /* Reusable Line-Height & Tracking Tokens */
+  --ep-leading-hero: 1.07;
+  --ep-leading-section: 1.15;
+  --ep-leading-card: 1.28;
+  --ep-leading-body: 1.65;
+  --ep-tracking-hero: -0.03em;
+  --ep-tracking-section: -0.025em;
+  --ep-tracking-card: -0.015em;
+  --ep-tracking-label: 0.04em;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--ep-font-body);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--ep-font-body);
+    font-size: var(--ep-text-body);
+    font-weight: var(--ep-weight-regular);
+    line-height: var(--ep-leading-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--ep-font-heading);
+    letter-spacing: var(--ep-tracking-section);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1 {
+    font-weight: var(--ep-weight-extrabold);
+    line-height: var(--ep-leading-hero);
+    letter-spacing: var(--ep-tracking-hero);
+  }
+
+  h2 {
+    font-weight: var(--ep-weight-bold);
+    line-height: var(--ep-leading-section);
+    letter-spacing: var(--ep-tracking-section);
+  }
+
+  h3, h4, h5, h6 {
+    font-weight: var(--ep-weight-semibold);
+    line-height: var(--ep-leading-card);
+    letter-spacing: var(--ep-tracking-card);
+  }
+
+  nav, input, select, textarea, table, label, button {
+    font-family: var(--ep-font-body);
+  }
+
+  button, [role="button"] {
+    font-weight: var(--ep-weight-semibold);
+  }
+
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .font-mono:not(code):not(pre),
+  .font-data {
+    font-family: var(--ep-font-body);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Reusable semantic typography utilities */
+.type-hero {
+  font-family: var(--ep-font-heading);
+  font-size: var(--ep-text-hero);
+  font-weight: var(--ep-weight-extrabold);
+  line-height: var(--ep-leading-hero);
+  letter-spacing: var(--ep-tracking-hero);
+}
+
+.type-section {
+  font-family: var(--ep-font-heading);
+  font-size: var(--ep-text-section);
+  font-weight: var(--ep-weight-bold);
+  line-height: var(--ep-leading-section);
+  letter-spacing: var(--ep-tracking-section);
+}
+
+.type-card {
+  font-family: var(--ep-font-heading);
+  font-size: var(--ep-text-card);
+  font-weight: var(--ep-weight-semibold);
+  line-height: var(--ep-leading-card);
+  letter-spacing: var(--ep-tracking-card);
+}
+
+.type-body {
+  font-family: var(--ep-font-body);
+  font-size: var(--ep-text-body);
+  font-weight: var(--ep-weight-regular);
+  line-height: var(--ep-leading-body);
+}
+
+.type-nav {
+  font-family: var(--ep-font-body);
+  font-size: var(--ep-text-nav);
+  font-weight: var(--ep-weight-medium);
+  line-height: 1.4;
+}
+
+.type-button {
+  font-family: var(--ep-font-body);
+  font-size: var(--ep-text-button);
+  font-weight: var(--ep-weight-semibold);
+  line-height: 1.2;
+}
+
+.type-label {
+  font-family: var(--ep-font-body);
+  font-size: var(--ep-text-label);
+  font-weight: var(--ep-weight-medium);
+  line-height: 1.35;
+  letter-spacing: var(--ep-tracking-label);
+}
+
+/* Subtle architectural grid and grain textures */
+.bg-academic-grid {
+  background-image:
+    linear-gradient(to right, rgba(169, 189, 170, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(169, 189, 170, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-ivory-grid {
+  background-image:
+    linear-gradient(to right, rgba(37, 45, 50, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 45, 50, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-dot-subtle {
+  background-image: radial-gradient(rgba(169, 189, 170, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.glass-dark {
+  background: rgba(16, 26, 36, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(169, 189, 170, 0.14);
+}
+
+.glass-card {
+  background: rgba(37, 45, 50, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(169, 189, 170, 0.14);
+}
+
+.shadow-soft {
+  box-shadow: 0 18px 48px -20px rgba(4, 10, 16, 0.55), 0 4px 16px -6px rgba(4, 10, 16, 0.35);
+}
+
+.shadow-ivory {
+  box-shadow: 0 20px 44px -22px rgba(16, 26, 36, 0.14), 0 2px 10px -4px rgba(16, 26, 36, 0.08);
+}
+
+/* Custom calm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1219;
+}
+::-webkit-scrollbar-thumb {
+  background: #2C3A45;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3F5260;
+}
+
+/* React Flow subtle styling override */
+.react-flow__attribution {
+  display: none !important;
+}
+.react-flow__controls {
+  background: rgba(16, 26, 36, 0.88) !important;
+  border: 1px solid rgba(169, 189, 170, 0.2) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(169, 189, 170, 0.12) !important;
+  color: #F5F2E9 !important;
+  fill: #F5F2E9 !important;
+}
+.react-flow__controls-button:hover {
+  background: rgba(23, 60, 53, 0.65) !important;
+}
+.react-flow__minimap {
+  background: rgba(11, 18, 25, 0.88) !important;
+  border: 1px solid rgba(169, 189, 170, 0.18) !important;
+  border-radius: 10px !important;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle node flow pulse animation */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.animate-dash-flow {
+  animation: dash-flow 2.8s linear infinite;
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(90deg, rgba(37, 45, 50, 0.5) 25%, rgba(63, 78, 88, 0.5) 50%, rgba(37, 45, 50, 0.5) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #101A24 !important;
+  }
+}
